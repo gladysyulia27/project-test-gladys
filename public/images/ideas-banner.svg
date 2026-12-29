@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="1600" height="720" role="img" aria-label="Dark studio sketch board background">
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#3c4046" />
+      <stop offset="65%" stop-color="#2c3035" />
+      <stop offset="100%" stop-color="#1e2125" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="720" fill="url(#vignette)" />
+  <g fill="none" stroke="#8a9099" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="210" cy="210" r="62" />
+    <path d="M165 255 L255 165 M182 182 L238 238" />
+    <rect x="88" y="340" width="210" height="130" rx="8" />
+    <line x1="88" y1="376" x2="298" y2="376" />
+    <rect x="112" y="398" width="70" height="48" rx="4" />
+    <line x1="202" y1="408" x2="274" y2="408" />
+    <line x1="202" y1="428" x2="258" y2="428" />
+    <path d="M272 210 C340 210 365 255 430 255" />
+    <path d="M418 245 L434 255 L418 265" />
+    <circle cx="486" cy="255" r="46" />
+    <circle cx="486" cy="255" r="18" />
+    <path d="M532 255 L645 220" stroke-dasharray="7 7" />
+    <rect x="650" y="140" width="290" height="175" rx="10" stroke-opacity="0.14" />
+    <circle cx="980" cy="190" r="38" />
+    <path d="M1018 190 C1085 190 1110 245 1170 245" />
+    <path d="M1158 235 L1174 245 L1158 255" />
+    <rect x="1185" y="165" width="260" height="150" rx="8" />
+    <line x1="1185" y1="202" x2="1445" y2="202" />
+    <circle cx="1210" cy="184" r="5" />
+    <circle cx="1228" cy="184" r="5" />
+    <circle cx="1246" cy="184" r="5" />
+    <path d="M1215 280 L1265 235 L1315 262 L1375 220 L1418 252" />
+    <circle cx="1320" cy="445" r="58" />
+    <circle cx="1320" cy="445" r="30" />
+    <path d="M1262 445 L1120 445" stroke-dasharray="6 8" />
+    <rect x="965" y="395" width="145" height="98" rx="6" />
+    <line x1="990" y1="428" x2="1085" y2="428" />
+    <line x1="990" y1="452" x2="1062" y2="452" />
+    <path d="M350 495 Q470 430 595 495 T840 495" stroke-opacity="0.16" />
+    <circle cx="1490" cy="115" r="34" />
+    <path d="M1490 81 L1490 149 M1456 115 L1524 115" />
+    <rect x="330" y="92" width="150" height="74" rx="6" />
+    <line x1="354" y1="120" x2="454" y2="120" />
+    <line x1="354" y1="142" x2="426" y2="142" />
+  </g>
+</svg>
