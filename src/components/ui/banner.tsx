@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { env } from "@/lib/env";
 
 interface BannerProps {
   title: string;
@@ -9,13 +10,10 @@ interface BannerProps {
   imageAlt?: string;
 }
 
-const DEFAULT_BANNER_IMAGE =
-  process.env.NEXT_PUBLIC_BANNER_IMAGE_URL || "/images/ideas-banner.svg";
-
 export function Banner({
   title,
   subtitle,
-  imageUrl = DEFAULT_BANNER_IMAGE,
+  imageUrl = env.bannerImageUrl,
   imageAlt = "Suitmedia Ideas editorial banner",
 }: BannerProps) {
   const sectionRef = useRef<HTMLElement>(null);

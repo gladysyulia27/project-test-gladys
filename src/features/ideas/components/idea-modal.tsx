@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { formatIdeaDate, type IdeaItem } from "@/types/ideas";
+import { formatIdeaDate, type IdeaItem } from "@/features/ideas/schemas";
 
 interface IdeaModalProps {
   idea: IdeaItem | null;

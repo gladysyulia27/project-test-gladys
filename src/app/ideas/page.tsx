@@ -1,21 +1,58 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Banner } from "@/components/Banner";
-import { IdeasSection } from "@/components/IdeasSection";
+import { Banner } from "@/components/ui/banner";
+import { IdeasSection } from "@/features/ideas/components/ideas-section";
+import { getIdeas } from "@/features/ideas/queries";
+import {
+  parsePage,
+  parsePageSize,
+  parseSort,
+  type PageSizeOption,
+  type SortOption,
+} from "@/features/ideas/schemas";
 
 export const metadata: Metadata = {
   title: "Ideas",
   description: "Where all our great things begin.",
 };
 
-export default function IdeasPage() {
+interface IdeasPageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+async function IdeasLoader({
+  page,
+  size,
+  sort,
+}: {
+  page: number;
+  size: PageSizeOption;
+  sort: SortOption;
+}) {
+  const result = await getIdeas({ page, size, sort });
+
+  return (
+    <IdeasSection
+      page={page}
+      size={size}
+      sort={sort}
+      initialData={result.ok ? result.data : null}
+      errorMessage={result.ok ? null : result.error}
+    />
+  );
+}
+
+export default async function IdeasPage({ searchParams }: IdeasPageProps) {
+  const resolvedParams = await searchParams;
+  const page = parsePage(resolvedParams.page);
+  const size = parsePageSize(resolvedParams.size);
+  const sort = parseSort(resolvedParams.sort);
+
   return (
     <main id="main-content">
-      <Banner
-        title="Ideas"
-        subtitle="Where all our great things begin"
-      />
+      <Banner title="Ideas" subtitle="Where all our great things begin" />
       <Suspense
+        key={`${page}-${size}-${sort}`}
         fallback={
           <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
             <p className="text-sm text-[var(--ink-secondary)]">
@@ -24,7 +61,7 @@ export default function IdeasPage() {
           </section>
         }
       >
-        <IdeasSection />
+        <IdeasLoader page={page} size={size} sort={sort} />
       </Suspense>
     </main>
   );

@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { formatIdeaDate, type IdeaItem } from "@/types/ideas";
+import Image from "next/image";
+import { useState } from "react";
+import { formatIdeaDate, type IdeaItem } from "@/features/ideas/schemas";
 
 interface IdeaCardProps {
   idea: IdeaItem;
@@ -9,17 +10,14 @@ interface IdeaCardProps {
 }
 
 export function IdeaCard({ idea, onSelect }: IdeaCardProps) {
-  const candidates = useMemo(() => {
-    const urls: string[] = [];
-    const medium = idea.medium_image?.[0]?.url;
-    const small = idea.small_image?.[0]?.url;
-    if (medium) urls.push(medium);
-    if (small && small !== medium) urls.push(small);
-    return urls;
-  }, [idea.medium_image, idea.small_image]);
+  const urls: string[] = [];
+  const medium = idea.medium_image?.[0]?.url;
+  const small = idea.small_image?.[0]?.url;
+  if (medium) urls.push(medium);
+  if (small && small !== medium) urls.push(small);
 
   const [sourceIndex, setSourceIndex] = useState(0);
-  const currentUrl = candidates[sourceIndex];
+  const currentUrl = urls[sourceIndex];
   const formattedDate = formatIdeaDate(idea.published_at);
 
   return (
@@ -31,15 +29,13 @@ export function IdeaCard({ idea, onSelect }: IdeaCardProps) {
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface-subtle)]">
           {currentUrl ? (
-            <img
+            <Image
               src={currentUrl}
               alt={idea.title}
-              width={400}
-              height={300}
-              loading="lazy"
-              decoding="async"
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               onError={() => setSourceIndex((prev) => prev + 1)}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-[var(--surface-subtle)] px-4 text-center">

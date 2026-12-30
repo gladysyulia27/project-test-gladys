@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { Footer } from "@/components/ui/footer";
+import { Header } from "@/components/ui/header";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
