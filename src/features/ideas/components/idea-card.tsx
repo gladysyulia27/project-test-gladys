@@ -9,12 +9,29 @@ interface IdeaCardProps {
   onSelect: (idea: IdeaItem, trigger: HTMLButtonElement) => void;
 }
 
+function buildThumbnailCandidates(idea: IdeaItem): string[] {
+  const rawUrls = [
+    idea.medium_image?.[0]?.url,
+    idea.small_image?.[0]?.url,
+  ].filter((url): url is string => Boolean(url));
+
+  const candidates: string[] = [];
+  for (const url of rawUrls) {
+    // assets.suitdev.com currently returns 403; the same storage paths are served on suitmedia.static-assets.id.
+    if (url.includes("://assets.suitdev.com/")) {
+      const mirrored = url.replace(
+        "://assets.suitdev.com/",
+        "://suitmedia.static-assets.id/"
+      );
+      if (!candidates.includes(mirrored)) candidates.push(mirrored);
+    }
+    if (!candidates.includes(url)) candidates.push(url);
+  }
+  return candidates;
+}
+
 export function IdeaCard({ idea, onSelect }: IdeaCardProps) {
-  const urls: string[] = [];
-  const medium = idea.medium_image?.[0]?.url;
-  const small = idea.small_image?.[0]?.url;
-  if (medium) urls.push(medium);
-  if (small && small !== medium) urls.push(small);
+  const urls = buildThumbnailCandidates(idea);
 
   const [sourceIndex, setSourceIndex] = useState(0);
   const currentUrl = urls[sourceIndex];

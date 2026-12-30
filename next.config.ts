@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "suitmedia.static-assets.id",
+      },
+      {
+        protocol: "https",
         hostname: "suitmedia-backend.suitdev.com",
       },
     ],
