@@ -9,7 +9,7 @@ import {
   parseSort,
   type PageSizeOption,
   type SortOption,
-} from "@/features/ideas/schemas";
+} from "@/features/ideas/types";
 
 export const metadata: Metadata = {
   title: "Ideas",
@@ -33,7 +33,6 @@ async function IdeasLoader({
 
   return (
     <IdeasSection
-      page={page}
       size={size}
       sort={sort}
       initialData={result.ok ? result.data : null}
@@ -52,7 +51,6 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
     <main id="main-content">
       <Banner title="Ideas" subtitle="Where all our great things begin" />
       <Suspense
-        key={`${page}-${size}-${sort}`}
         fallback={
           <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
             <p className="text-sm text-[var(--ink-secondary)]">

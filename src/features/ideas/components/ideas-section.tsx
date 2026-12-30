@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import { Pagination } from "@/components/ui/pagination";
 import { IdeaCard } from "@/features/ideas/components/idea-card";
 import { IdeaModal } from "@/features/ideas/components/idea-modal";
@@ -11,10 +11,9 @@ import {
   type IdeasResponse,
   type PageSizeOption,
   type SortOption,
-} from "@/features/ideas/schemas";
+} from "@/features/ideas/types";
 
 interface IdeasSectionProps {
-  page: number;
   size: PageSizeOption;
   sort: SortOption;
   initialData: IdeasResponse | null;
@@ -29,6 +28,7 @@ export function IdeasSection({
 }: IdeasSectionProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const [isPending, startTransition] = useTransition();
 
   const [selectedIdea, setSelectedIdea] = useState<IdeaItem | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -42,7 +42,9 @@ export function IdeasSection({
     params.set("page", String(next.page));
     params.set("size", String(next.size));
     params.set("sort", next.sort);
-    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    startTransition(() => {
+      router.push(`${pathname}?${params.toString()}`, { scroll: false });
+    });
 
     if (scrollToList && listTopRef.current) {
       const y =
@@ -170,7 +172,11 @@ export function IdeasSection({
         </div>
       ) : (
         <>
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            className={`mt-8 grid grid-cols-1 gap-6 transition-opacity duration-200 sm:grid-cols-2 lg:grid-cols-4 ${
+              isPending ? "opacity-60" : "opacity-100"
+            }`}
+          >
             {ideas.map((idea) => (
               <IdeaCard
                 key={idea.id}

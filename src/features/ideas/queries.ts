@@ -1,10 +1,12 @@
 import "server-only";
 import {
   ideasResponseSchema,
-  type IdeasResponse,
-  type PageSizeOption,
-  type SortOption,
 } from "./schemas";
+import type {
+  IdeasResponse,
+  PageSizeOption,
+  SortOption,
+} from "./types";
 
 const UPSTREAM_API = "https://suitmedia-backend.suitdev.com/api/ideas";
 
@@ -28,6 +30,7 @@ export async function getIdeas(params: {
     const response = await fetch(upstreamUrl.toString(), {
       headers: { Accept: "application/json" },
       next: { revalidate: 60 },
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {

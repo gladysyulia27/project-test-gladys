@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { formatIdeaDate, type IdeaItem } from "@/features/ideas/schemas";
+import { formatIdeaDate, type IdeaItem } from "@/features/ideas/types";
 
 interface IdeaCardProps {
   idea: IdeaItem;

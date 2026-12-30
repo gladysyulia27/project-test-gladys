@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { formatIdeaDate, type IdeaItem } from "@/features/ideas/schemas";
+import { formatIdeaDate, type IdeaItem } from "@/features/ideas/types";
 
 interface IdeaModalProps {
   idea: IdeaItem | null;
@@ -11,12 +11,18 @@ interface IdeaModalProps {
 function extractParagraphs(html: string): string[] {
   if (!html) return [];
   const withBreaks = html
-    .replace(/<\/(p|div|li|h[1-6]|br\s*\/?)>/gi, "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|li|h[1-6])>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
+    .replace(/&#39;|&apos;|&rsquo;/gi, "'")
+    .replace(/&lsquo;/gi, "'")
+    .replace(/&ldquo;|&rdquo;/gi, '"')
+    .replace(/&ndash;/gi, "–")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&hellip;/gi, "…")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">");
 
