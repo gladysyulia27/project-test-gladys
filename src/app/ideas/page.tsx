@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Banner } from "@/components/ui/banner";
+import { env } from "@/lib/env";
 import { IdeasSection } from "@/features/ideas/components/ideas-section";
 import { getIdeas } from "@/features/ideas/queries";
 import {
@@ -49,7 +50,11 @@ export default async function IdeasPage({ searchParams }: IdeasPageProps) {
 
   return (
     <main id="main-content">
-      <Banner title="Ideas" subtitle="Where all our great things begin" />
+      <Banner
+        title="Ideas"
+        subtitle="Where all our great things begin"
+        imageUrl={env.bannerImageUrl}
+      />
       <Suspense
         fallback={
           <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-10">
