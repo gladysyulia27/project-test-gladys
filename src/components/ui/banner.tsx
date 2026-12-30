@@ -84,7 +84,7 @@ export function Banner({
         >
           {title}
         </h1>
-        <p className="mt-2 max-w-xl text-[clamp(0.95rem,1.8vw,1.15rem)] font-normal text-white/95">
+        <p className="mt-2 max-w-xl text-[clamp(0.95rem,1.8vw,1.15rem)] font-normal text-white">
           {subtitle}
         </p>
       </div>

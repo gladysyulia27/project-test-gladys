@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -83,26 +84,17 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:h-[72px] lg:px-10">
         <Link
           href="/ideas"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-sm px-1 text-white focus-visible:outline-white"
+          className="inline-flex min-h-[44px] items-center rounded-sm px-1 focus-visible:outline-white"
           aria-label="Suitmedia Ideas home"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 32 32"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <path
-              d="M9.5 6.5C13.8 4.2 19.6 5.5 22.8 9.2C25.9 12.8 25.8 18.6 22.4 22.4C19.1 26.1 13.1 27.1 8.8 24.4C6.9 23.2 5.9 20.9 6.6 18.8C7.2 17 8.9 16 10.7 16.5C12.3 17 13.8 18.5 15.8 18.2C18.1 17.8 19.1 15.2 17.9 13.4C16.6 11.4 13.4 11.5 10.6 10.6C8.1 9.8 7.4 7.6 9.5 6.5Z"
-              fill="currentColor"
-            />
-            <circle cx="24.5" cy="7.5" r="2.2" fill="currentColor" />
-          </svg>
-          <span className="text-xl font-bold tracking-tight">
-            suit<span className="font-normal opacity-95">media</span>
-          </span>
+          <Image
+            src="/images/suitmedia-logo.webp"
+            alt="Suitmedia"
+            width={125}
+            height={50}
+            priority
+            className="h-10 w-auto brightness-0 invert md:h-11"
+          />
         </Link>
 
         <nav aria-label="Main navigation" className="hidden md:block">
@@ -114,10 +106,10 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative inline-flex min-h-[44px] items-center px-1 text-[15px] text-white transition-opacity focus-visible:outline-white ${
+                    className={`relative inline-flex min-h-[44px] items-center px-1 text-[15px] text-white focus-visible:outline-white ${
                       active
-                        ? "font-semibold opacity-100 after:absolute after:inset-x-0 after:bottom-2 after:h-[3px] after:bg-white after:content-['']"
-                        : "font-normal opacity-90 hover:opacity-100"
+                        ? "font-semibold after:absolute after:inset-x-0 after:bottom-2 after:h-[3px] after:bg-white after:content-['']"
+                        : "font-normal hover:underline hover:underline-offset-8"
                     }`}
                   >
                     {item.label}
